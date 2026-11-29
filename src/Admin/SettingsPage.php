@@ -42,6 +42,7 @@ final class SettingsPage implements HasHooks
     public function registerHooks(): void
     {
         add_action('admin_menu', [$this, 'addMenu']);
+        add_filter('plugin_action_links_' . plugin_basename(\Sizer\PLUGIN_FILE), [$this, 'actionLinks']);
         add_action('admin_init', [$this, 'registerSettings']);
         add_action('admin_post_' . self::SAVE_ACTION, [$this, 'handleChartSave']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueAssets']);
@@ -58,6 +59,23 @@ final class SettingsPage implements HasHooks
             self::PAGE,
             [$this, 'render'],
         );
+    }
+
+    /**
+     * Shortcuts to the plugin's screens on the Plugins list.
+     *
+     * @param array<int|string, string> $links
+     * @return array<int|string, string>
+     */
+    public function actionLinks(array $links): array
+    {
+        array_unshift(
+            $links,
+            sprintf('<a href="%s">%s</a>', esc_url(admin_url('admin.php?page=' . self::PAGE . '&tab=settings')), esc_html__('Settings', 'sizavo')),
+            sprintf('<a href="%s">%s</a>', esc_url(admin_url('admin.php?page=' . self::PAGE . '&tab=charts')), esc_html__('Size charts', 'sizavo')),
+        );
+
+        return $links;
     }
 
     public function enqueueAssets(string $hook): void
@@ -283,6 +301,30 @@ final class SettingsPage implements HasHooks
         echo '<div class="sizer-panel">';
         settings_fields(self::SETTINGS_GRP);
         do_settings_sections(self::PAGE);
+        echo '</div>';
+
+        echo '<div class="sizer-panel" style="margin-top:20px;">';
+        echo '<h2>' . esc_html__('Ecosystem integrations', 'sizavo') . '</h2>';
+        echo '<table class="form-table" role="presentation"><tbody>';
+        echo '<tr>';
+        echo '<th scope="row">' . esc_html__('Redono (Returns & RMA)', 'sizavo') . '</th>';
+        echo '<td>';
+        if (class_exists('\\Returns\\Plugin')) {
+            echo '<p class="description" style="color:#007017;font-weight:600;">';
+            echo esc_html__('Redono is active. Self-service returns, replacements, and RMA requests are managed directly from customer accounts.', 'sizavo');
+            echo '</p>';
+        } else {
+            echo '<p class="description">';
+            printf(
+                /* translators: %s: partner plugin name, linked to its search on the Add Plugins screen. */
+                esc_html__('Install %s to let customers easily request returns, replacements, and RMA tickets from their account.', 'sizavo'),
+                '<a href="' . esc_url(admin_url('plugin-install.php?s=' . rawurlencode('Redono - Returns and RMA for WooCommerce') . '&tab=search&type=term')) . '">' . esc_html('Redono - Returns and RMA for WooCommerce') . '</a>'
+            );
+            echo '</p>';
+        }
+        echo '</td>';
+        echo '</tr>';
+        echo '</tbody></table>';
         echo '</div>';
         submit_button();
         echo '</form>';

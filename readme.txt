@@ -4,7 +4,7 @@ Tags: woocommerce, size guide, size chart, product, fashion
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.4
+Stable tag: 1.1.11
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -17,7 +17,7 @@ Sizavo adds a "Size guide" button to your WooCommerce product pages. Shoppers cl
 
 You build each chart once in the admin (a labelled table of columns and rows, plus an optional caption) and assign it to whichever products it applies to. The button is injected right after the add-to-cart button, or, for a product that is out of stock or has no price and so has no add-to-cart button, in the product summary. If a product has no chart assigned, nothing is added to the page.
 
-Source and bug reports live on GitHub: [github.com/wppoland/plogins-sizer](https://github.com/wppoland/plogins-sizer)
+Source and bug reports live on GitHub: [github.com/wppoland/sizavo](https://github.com/wppoland/sizavo)
 
 **What it does**
 
@@ -27,6 +27,32 @@ Source and bug reports live on GitHub: [github.com/wppoland/plogins-sizer](https
 * Set the button text and the modal heading from one settings screen.
 * Stylesheet uses CSS custom properties (accent colour, radius, dialog colours) and includes a dark-scheme and reduced-motion variant.
 * No external requests and no tracking; charts are stored in your own database.
+
+== Sizavo Pro ==
+
+Sizavo Pro is a separate paid plugin that extends Sizavo.
+
+Included in Sizavo:
+
+* Reusable size charts
+* Per-product assignment
+* Accessible modal
+* No external requests
+* Configurable button text
+
+Sizavo Pro adds:
+
+* Store-wide default chart
+* Per-variation charts
+* Unit switching
+* Find my size
+* Import / export
+
+The free edition is not a trial and its features stay available without a time limit.
+
+* **Sizavo Pro** - [plogins.com/sizavo-pro/](https://plogins.com/sizavo-pro/)
+* **Compare editions and pricing** - [plogins.com/sizavo-pro/pricing/](https://plogins.com/sizavo-pro/pricing/)
+* **PRO documentation** - [plogins.com/sizavo-pro/docs/](https://plogins.com/sizavo-pro/docs/)
 
 == Installation ==
 
@@ -39,10 +65,10 @@ Source and bug reports live on GitHub: [github.com/wppoland/plogins-sizer](https
 
 = Documentation and links =
 
-* **Documentation**: [plogins.com/plogins-sizer/docs/](https://plogins.com/plogins-sizer/docs/)
-* **Plugin page**: [plogins.com/plogins-sizer/](https://plogins.com/plogins-sizer/)
-* **Source code**: [github.com/wppoland/plogins-sizer](https://github.com/wppoland/plogins-sizer)
-* **Bug reports and feature requests**: [github.com/wppoland/plogins-sizer/issues](https://github.com/wppoland/plogins-sizer/issues)
+* **Documentation**: [plogins.com/sizavo/docs/](https://plogins.com/sizavo/docs/)
+* **Plugin page**: [plogins.com/sizavo/](https://plogins.com/sizavo/)
+* **Source code**: [github.com/wppoland/sizavo](https://github.com/wppoland/sizavo)
+* **Bug reports and feature requests**: [github.com/wppoland/sizavo/issues](https://github.com/wppoland/sizavo/issues)
 
 
 = Does it require WooCommerce? =
@@ -72,8 +98,9 @@ Yes. This plugin is compatible with WordPress Multisite. Network activate it or 
 
 == Screenshots ==
 
-1. The size guide modal on a product page.
-2. Building a reusable size chart in the admin.
+1. Size guide pop-up on a product page, opened from the Size guide link.
+2. Settings under WooCommerce > Size Guides: link wording and pop-up heading.
+3. The size guide on a phone.
 
 == External Services ==
 
@@ -84,6 +111,27 @@ Sizavo does not connect to any external services. It makes no API calls and load
 Sizavo is fully translatable and ships the `sizavo.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.1.11 =
+* Removed an unused field from the PRO notice config that still carried old release wording.
+
+= 1.1.10 =
+* PRO notice on the settings screen: cards corrected to what the PRO plugin does, and plainer wording.
+
+= 1.1.9 =
+* Fix: in dark mode the size guide pop-up was unreadable under themes that colour table cells and headings themselves, such as Storefront. The pop-up now paints its own heading and table cells in dark mode.
+
+= 1.1.8 =
+* Plugins list shows shortcuts to the settings screens.
+
+= 1.1.7 =
+* Removed: the `sizer/match_size` filter and the `SizeMatcher` service. Nothing in the free plugin used them; size suggestions are part of Sizavo Pro, which carries its own matcher from 1.0.15. Update Sizavo Pro first.
+
+= 1.1.6 =
+* Fixed: chart cells written as a range (80-88, also with an en or em dash) and limits written with the less-or-equal or greater-or-equal sign match again when a size is suggested from a chart.
+
+= 1.1.5 =
+* Links point at the new plogins.com address and the renamed GitHub repository.
 
 = 1.1.4 =
 * The size guide now shows on products that are out of stock or have no price. WooCommerce prints no add-to-cart button for those, and the size guide only hung off that button, so a shopper checking whether a sold-out size would fit got no chart.
