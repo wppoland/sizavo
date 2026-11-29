@@ -15,10 +15,6 @@ return [
     'sellable'   => true,
     'price_from' => 29,
     'currency'   => 'EUR',
-    'lead'       => [
-        'en' => 'The 0.4.0 release completes the Track 3 roadmap wedge list.',
-        'pl' => 'Wydanie 0.4.0 dostarcza pełny zestaw funkcji roadmapy Track 3.',
-    ],
     'features'   => [
         [
             'en' => ['title' => 'Store-wide default chart', 'desc' => 'Fallback chart for every product with no chart of its own.'],

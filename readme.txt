@@ -4,7 +4,7 @@ Tags: woocommerce, size guide, size chart, product, fashion
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.10
+Stable tag: 1.1.11
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -111,6 +111,9 @@ Sizavo does not connect to any external services. It makes no API calls and load
 Sizavo is fully translatable and ships the `sizavo.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.1.11 =
+* Removed an unused field from the PRO notice config that still carried old release wording.
 
 = 1.1.10 =
 * PRO notice on the settings screen: cards corrected to what the PRO plugin does, and plainer wording.
