@@ -4,7 +4,7 @@ Tags: woocommerce, size guide, size chart, product, fashion
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.11
+Stable tag: 1.1.12
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -111,6 +111,9 @@ Sizavo does not connect to any external services. It makes no API calls and load
 Sizavo is fully translatable and ships the `sizavo.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.1.12 =
+* Fix: in dark mode, text on the amber accent inside the size guide (such as the active cm/in button added by Sizavo Pro) is dark, so it stays readable.
 
 = 1.1.11 =
 * Removed an unused field from the PRO notice config that still carried old release wording.
