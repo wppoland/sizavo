@@ -336,6 +336,8 @@
 		--sizer-border: rgba(255, 255, 255, 0.16);
 		--sizer-head-bg: rgba(255, 255, 255, 0.05);
 		--sizer-accent: #e7a83c;
+		/* Text on the light amber accent (e.g. the active unit button): 7.6:1. */
+		--sizer-accent-contrast: #1f2430;
 
 		color-scheme: dark;
 	}
