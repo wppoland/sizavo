@@ -4,7 +4,7 @@ Tags: woocommerce, size guide, size chart, product, fashion
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.12
+Stable tag: 1.1.13
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -112,11 +112,14 @@ Sizavo is fully translatable and ships the `sizavo.pot` template. Translations a
 
 == Privacy ==
 
-Sizavo stores its settings, size charts and the chart assigned to each product in your WordPress database; it stores no personal data, sets no cookies and sends no data off-site.
+Sizavo stores its settings, size charts and the chart assigned to each product in your WordPress database; it stores no personal data, sets no cookies and sends no data off-site. Deleting the plugin removes its options and the PRO notice dismissal user meta. The size chart you assigned to each product (the `_sizer_chart_id` product meta) is your own store configuration and stays in the database.
 
 Full details: [plogins.com/sizavo/privacy/](https://plogins.com/sizavo/privacy/)
 
 == Changelog ==
+
+= 1.1.13 =
+* Fixed: the readme and privacy notes now say that the size chart assigned to each product stays in the database after the plugin is deleted.
 
 = 1.1.12 =
 * Fix: in dark mode, text on the amber accent inside the size guide (such as the active cm/in button added by Sizavo Pro) is dark, so it stays readable.
