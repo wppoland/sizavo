@@ -110,6 +110,12 @@ Sizavo does not connect to any external services. It makes no API calls and load
 
 Sizavo is fully translatable and ships the `sizavo.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
+== Privacy ==
+
+Sizavo stores its settings, size charts and the chart assigned to each product in your WordPress database; it stores no personal data, sets no cookies and sends no data off-site.
+
+Full details: [plogins.com/sizavo/privacy/](https://plogins.com/sizavo/privacy/)
+
 == Changelog ==
 
 = 1.1.12 =
