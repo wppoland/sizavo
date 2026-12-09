@@ -25,8 +25,8 @@ return [
             'pl' => ['title' => 'Tabele dla wariantów', 'desc' => 'Inna tabela zależnie od wariantu wybranego przez klienta.'],
         ],
         [
-            'en' => ['title' => 'Unit switching', 'desc' => 'Toggle the chart between cm and inch with one control.'],
-            'pl' => ['title' => 'Przełączanie jednostek', 'desc' => 'Zmiana tabeli między cm a calami jednym przełącznikiem.'],
+            'en' => ['title' => 'Unit switching', 'desc' => 'Toggle the chart between cm and inch; column headings and Find my size labels follow the selected unit.'],
+            'pl' => ['title' => 'Przełączanie jednostek', 'desc' => 'Zmiana tabeli między cm a calami jednym przełącznikiem; napisy kolumn i etykiety Find my size podążają za wybraną jednostką.'],
         ],
         [
             'en' => ['title' => 'Find my size', 'desc' => 'Measurement form that suggests a size from the chart.'],
